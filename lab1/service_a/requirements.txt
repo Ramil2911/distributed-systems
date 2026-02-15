@@ -1,0 +1,8 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+httpx>=0.27
+opentelemetry-api>=1.28
+opentelemetry-sdk>=1.28
+opentelemetry-exporter-otlp>=1.28
+opentelemetry-instrumentation-fastapi>=0.49
+opentelemetry-instrumentation-httpx>=0.49

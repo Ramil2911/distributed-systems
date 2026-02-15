@@ -1,0 +1,7 @@
+services:
+  service-a:
+    environment:
+      SCENARIO: "2"
+  service-b:
+    environment:
+      SCENARIO: "2"

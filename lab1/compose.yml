@@ -1,0 +1,30 @@
+services:
+  service-a:
+    build: ./service_a
+    environment:
+      - SERVICE_B_URL=http://service-b:80
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - SCENARIO=1
+    ports:
+      - "10001:80"
+    labels:
+      - "platform=distributed-system-platform"
+    networks:
+      - platform-network
+
+  service-b:
+    build: ./service_b
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - SCENARIO=1
+    ports:
+      - "10002:80"
+    labels:
+      - "platform=distributed-system-platform"
+    networks:
+      - platform-network
+
+networks:
+  platform-network:
+    external: true
+    name: platform-net
